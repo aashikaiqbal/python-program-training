@@ -1,0 +1,132 @@
+# Count the Number of Digits
+ num = abs(int(input()))
+count = 0
+if num ==0:
+  print("1")
+else:
+  while num>0:
+    num = num//10
+    count += 1
+  print(count)
+
+#Sum of Even and
+num =abs(int(input()))
+oddsum=evensum=0
+while num>0 :
+  digit=num%10
+  if digit%2==0:
+    evensum+=digit
+  else:
+    oddsum+=digit
+  num=num//10
+  
+print(f"Sum of even digits={evensum}")
+print(f"Sum of odd digits={oddsum}")
+
+#Find the Smallest
+num = abs(int(input()))
+smallest=9
+while num>0 :
+  digit=num%10
+  if digit < smallest:
+     smallest = digit
+  num //=10
+print(smallest)
+
+#Find the Second
+N=abs(int(input()))
+large=seclarge=-1
+if N==0:
+  print("-1")
+else:
+  while N>0:
+    digit=N%10
+    if digit>large:
+      seclarge=large
+      large=digit
+    elif digit<large and digit>seclarge:
+      seclarge=digit
+    N=N//10
+  print(seclarge)
+
+# Reverse Number
+num=int(input())
+sign=1
+if num<0 :
+  sign=-1
+num=abs(num)
+
+rev=0
+while num>0 :
+  digit=num%10
+  rev=rev*10+digit
+  num=num//10
+  print(rev*sign)
+
+#Palindrome
+num=int(input())
+temp=num
+rev=0
+while num>0 :
+  digit=num%10
+  rev=rev*10+digit
+  num=num//10
+  print("YES"if temp==rev else "NO")
+
+#Armstrong
+n = int(input())
+temp = n
+power = len(str(n))
+total = 0
+while temp > 0:
+    digit = temp % 10
+    total += digit ** power
+    temp //= 10
+if total == n:
+    print("Armstrong Number")
+else:
+    print("Not Armstrong Number")
+
+#Factor Count
+num=int(input())
+count=0
+for i in range(1, num+1):
+    if num%i  == 0:
+     count += 1 
+print(count)     
+
+#Prime Check
+num=int(input())
+if num<=1 :
+  print("Not Prime Number")
+else:
+  for x in range(2,(num//2)+1):
+    if num%x==0:
+      print("Not Prime Number")
+      break
+  else:
+      print("Prime Number")
+
+#Find the GCD
+num1,num2=map(int,input().split())
+gcd=0
+for i in range(1,min(num1,num2)+1):
+  if num1%i==0 and num2%i==0:
+   gcd=i
+print(gcd)
+
+#Digit Factorials
+num=int(input())
+if num==0:
+   print("1")
+else:
+   sum_num=0
+   while num>0:
+     digit=num%10
+     fact=1
+     for i in range(1,digit+1):
+           fact=fact*i
+     sum_num=sum_num+fact
+     num=num//10
+   print(sum_num)
+
