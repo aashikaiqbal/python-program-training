@@ -1,0 +1,121 @@
+#Python Quotes
+print('Welcome to Python')
+print("Python Programming")
+print('''Python is easy to learn.\nIt is a beginner-friendly language.''')
+
+#String Length
+s = input()
+count =0
+for ch in s:
+  count +=1
+print(count)
+
+#String Indexing
+s = input()
+mid = len(s)//2
+print(s[0],end=" ")
+print(s[mid],end=" ")
+print(s[-1])
+
+#String Reverse
+s = input()
+print(s[::-1])
+
+#Reverse String without using any inbuild concepts
+string=input()
+revstr=""
+for ch in string:
+  revstr=ch+revstr
+print(revstr)
+
+# Step Slicing
+t = int(input())
+for i in range(t):
+    s, k = input().split()
+    k = int(k)
+    if k > 0:
+        print(s[::k])
+    else:
+        print(s[::-abs(k)]) 
+
+# Vowels and Consonants count
+text = input()
+vowels = "aeiouAEIOU"
+vowel_count = 0
+consonant_count = 0
+for ch in text:
+    if ch in vowels:
+        vowel_count += 1
+    elif ch.isalpha():
+        consonant_count += 1
+print(vowel_count, consonant_count)
+
+#Character Counter
+s = input().rstrip("\r\n")
+target = input().strip()
+count = 0
+for ch in s:
+    if ch == target:
+        count += 1
+print(count)
+
+#Substring Search
+text = input().strip()
+pattern = input().strip()
+n = len(text)
+m = len(pattern)
+found = False
+if m <= n:
+    for i in range(n - m + 1):
+        match = True
+        for j in range(m):
+            if text[i + j] != pattern[j]:
+                match = False
+                break
+        if match:
+            found = True
+            break
+print("YES" if found else "NO")
+
+#String Equality
+s1 = input().strip()
+s2 = input().strip()
+if len(s1) != len(s2):
+    print("Not Equal")
+else:
+    equal = True
+    for i in range(len(s1)):
+        if s1[i] != s2[i]:
+            equal = False
+            break
+    print("Equal" if equal else "Not Equal")
+
+#ASCII Converter
+t = int(input())
+
+for i in range(t):
+    op = input()
+
+    if op == "ENCODE":
+        s = input()
+       
+
+        for ch in s:
+            print(ord(ch),end=" ")
+
+    else:
+        asciivalue=list(map(int,input().split()))
+        for a in asciivalue:
+           print(chr(a),end="")
+    print()
+
+  # Trim Spaces
+line = input().rstrip("\r\n")
+left = 0
+right = len(line) - 1
+while left <= right and line[left] == " ":
+    left += 1
+while right >= left and line[right] == " ":
+    right -= 1
+print(line[left : right + 1])
+
