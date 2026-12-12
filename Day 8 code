@@ -1,0 +1,221 @@
+#List Access
+size=int(input())
+li=[]
+for i in range(0,size):
+   li.append(int(input()))
+index=int(input())
+print(li[index])
+
+#List Operations
+size = int(input())
+li= list(map(int, input().split()))
+
+x = int(input())
+li.append(x)
+
+a, b = map(int, input().split())
+li.insert(b, a)
+
+r = int(input())
+li.remove(r)
+
+print(*li)
+
+#Array Editing
+n = int(input())
+li = list(map(int, input().split()))
+operation = input().split()
+if operation[0] == 'D':
+    li.pop(int(operation[1]))
+elif operation[0] == 'U':
+    li[int(operation[1])] = int(operation[2])
+if len(li) == 0:
+    print("EMPTY")
+else:
+    print(*li)
+
+#List Arithmetic
+li = list(map(int,input().split()))
+print(sum(li))
+mul =1
+for i in li:
+  mul *=i
+print(mul)
+
+
+#Even Odd Count
+n = int(input())
+li = list(map(int, input().split()))
+even =0
+odd =0
+for i in li:
+  if i %2 ==0:
+    even +=1
+  else:
+    odd +=1
+print(even,odd)
+
+#Sign Counts
+n = int(input())
+li = list(map(int, input().split()))
+possitive = negative = zero =0
+for i in li:
+  if i >=1:
+    possitive +=1
+  elif i<0:
+    negative +=1
+  else:
+    zero +=1
+print(possitive, negative, zero)
+
+#Even and Odd
+n = int(input())
+li = list(map(int, input().split()))
+even =[]
+odd =[]
+for i in li:
+  if i %2 ==0:
+    even.append(i)
+  else:
+    odd.append(i)
+if len(even) ==0:
+  print("Even: NONE")
+else:
+  print("Even:",*even)
+if len(odd) ==0:
+  print("Odd: NONE")
+else:
+  print("Odd:",*odd)
+
+#Count List Items
+li=list(map(int,input().split()))
+count=0
+for i in li:
+  if i in li:
+    count+=1
+  else:
+    count=0
+print(count)
+
+#List Extremes
+n = int(input())
+arr = list(map(int, input().split()))
+
+largest = arr[0]
+smallest = arr[0]
+
+for num in arr[1:]:
+    if num > largest:
+        largest = num
+    if num < smallest:
+        smallest = num
+print(largest, smallest)
+
+#Second Largest
+n = int(input())
+arr = list(map(int, input().split()))
+
+largest = None
+second_largest = None
+
+for num in arr:
+    if largest is None or num > largest:
+        if largest is not None and num != largest:
+            second_largest = largest
+        largest = num
+    elif num != largest and (second_largest is None or num > second_largest):
+        second_largest = num
+
+if second_largest is None:
+    print("NONE")
+else:
+    print(second_largest)
+
+#Manual Reversal
+n = int(input())
+arr = list(map(int, input().split()))
+
+left = 0
+right = n - 1
+
+while left < right:
+    arr[left], arr[right] = arr[right], arr[left]
+    left += 1
+    right -= 1
+
+print(" ".join(map(str, arr))
+
+#Merge Lists
+n, m = map(int, input().split())
+if n > 0:
+    list1 = list(map(int, input().split()))
+else:
+    list1 = []
+if m > 0:
+    list2 = list(map(int, input().split()))
+else:
+    list2 = []
+merged = []
+for x in list1:
+    merged.append(x)
+for y in list2:
+    merged.append(y)
+if len(merged) == 0:
+    print()
+else:
+    print(" ".join(map(str, merged)))
+
+#Merge Lists
+n, m = map(int, input().split())
+if n > 0:
+    list1 = list(map(int, input().split()))
+else:
+    list1 = []
+if m > 0:
+    list2 = list(map(int, input().split()))
+else:
+    list2 = []
+merged = []
+for x in list1:
+    merged.append(x)
+for y in list2:
+    merged.append(y)
+if len(merged) == 0:
+    print()
+else:
+    print(" ".join(map(str, merged)))
+
+#Remove Elements
+n = int(input())
+arr = list(map(int, input().split()))
+target = int(input())
+
+result = []
+for num in arr:
+    if num != target:
+        result.append(num)
+
+if len(result) == 0:
+    print()
+else:
+    print(" ".join(map(str, result)))
+
+#Number Split
+n = int(input())
+arr = list(map(int, input().split()))
+positives = []
+negatives = []
+for num in arr:
+    if num > 0:
+        positives.append(str(num))
+    elif num < 0:
+if len(positives) == 0:
+        negatives.append(str(num))
+    print()
+else:
+    print(" ".join(positives))
+
+if len(negatives) == 0:
+    print()
+else:
+    print(" ".join(negatives))
